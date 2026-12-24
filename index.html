@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Krushna ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@300;400;600;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet"/></noscript>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Preparing your surprise…</p>
+  </div>
+
+  <!-- AMBIENT ORBS (fixed background blobs) -->
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <!-- CANVAS -->
+  <canvas id="heartsCanvas"></canvas>
+
+  <!-- MUSIC PILL -->
+  <div id="musicPlayer">
+    <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+    <span id="songTitle">Our Song</span>
+    <button id="playBtn">▶</button>
+    <input type="range" id="progress" value="0" min="0" max="100" step="0.1"/>
+    <button id="muteBtn">🔊</button>
+    <audio id="bgMusic" src="assets/audio/our-song.mp3" loop></audio>
+  </div>
+
+  <!-- ① OPENING -->
+  <section id="opening">
+    <div class="open-bg-blur"></div>
+    <!-- floating hearts layer -->
+    <div class="open-hearts" id="openHearts"></div>
+    <div class="opening-inner">
+      <span class="chip">A Special Surprise ✦</span>
+      <h1 class="open-title">Someone Special<br>Has a Surprise<br>for You…</h1>
+      <p class="open-sub">Mr. Gelhu, your special surprise is waiting for you…</p>
+      <button class="pill-btn open-pulse" id="openBtn">Open Your Surprise ❤️</button>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main id="mainSite" class="hidden">
+
+    <!-- ② HERO -->
+    <section id="hero">
+      <div class="hero-orb"></div>
+      <div class="hero-inner reveal">
+        <span class="chip">Happy Birthday 🎂</span>
+        <h1 class="hero-h1 script-font">Happy Birthday<br>My Love ❤️</h1>
+        <h2 class="hero-name"> Mr.Gelhu</h2>
+        <p class="hero-sub">Today is not just your birthday…<br>It's the day my favourite person came into this world.</p>
+        <p class="hero-from script-font">With endless love, from your Mrs.Gelhu ❤️</p>
+        <button class="pill-btn" onclick="sTo('#memories')">Start Our Love Story</button>
+      </div>
+      <!-- profile photo -->
+      <div class="hero-photo-wrap reveal">
+        <div class="hero-photo-ring">
+          <img src="assets/images/profile.jpg" alt="Krushna"
+            onerror="this.src='';this.parentElement.classList.add('no-photo')"
+            class="hero-photo-img"/>
+          <div class="hero-photo-glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ GALLERY — MOSAIC COLLAGE -->
+    <section id="memories">
+      <div class="sec-head reveal">
+        <span class="chip">Memories 📸</span>
+        <h2 class="sec-title script-font">Our Beautiful Memories</h2>
+        <p class="sec-sub">Every picture tells a story, and every story reminds me how lucky I am to have you.</p>
+      </div>
+      <div class="mosaic-grid" id="mosaicGrid"></div>
+    </section>
+
+    <!-- ④ VIDEOS -->
+    <section id="videos">
+      <div class="sec-head reveal">
+        <span class="chip">Video Memories 🎬</span>
+        <h2 class="sec-title script-font">Moments I Never Want to Forget</h2>
+        <p class="sec-sub">Some moments become memories, but some memories stay in our hearts forever.</p>
+      </div>
+      <div class="video-cinema reveal" id="videoGrid"></div>
+    </section>
+
+    <!-- ⑤ LOVE LETTER -->
+    <section id="letter">
+      <div class="letter-card reveal">
+        <span class="chip">A Letter 💌</span>
+        <h2 class="sec-title script-font" style="margin:1rem 0 2rem">A Little Message From Your Mrs. gelhu</h2>
+        <div class="letter-body" id="letterBody">
+          <p>My Love Mr.Gelhu,</p>
+          <p>Happy Birthday</p>
+          <p>I don't know how to express how special you are to me. You are not just my husband, you are my happiness, my strength, my best friend, and my favourite person.</p>
+          <p>Every moment spent with you is a beautiful memory that I want to keep forever.</p>
+          <p>Thank you for being part of my life and making every day special.</p>
+          <p>I pray that your life is always filled with happiness, success, good health, and endless smiles.</p>
+          <p>No matter how many birthdays come and go, I will always choose you.</p>
+          <p>I love you today, tomorrow, and forever.</p>
+          <p class="sign">With all my love,<br><span class="script-font sign-name">Your Mrs. Gelhu ❤️</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ TIMELINE -->
+    <section id="timeline">
+      <div class="sec-head reveal">
+        <span class="chip">Our Story ❤️</span>
+        <h2 class="sec-title script-font">Every Chapter of Our Love Story</h2>
+      </div>
+      <div class="tl-wrap" id="tlWrap"></div>
+    </section>
+
+    <!-- ⑦ CAKE -->
+    <section id="cakeSection">
+      <div class="cake-scene reveal">
+        <span class="chip">Make a Wish 🎂</span>
+        <h2 class="sec-title script-font" style="margin:.8rem 0 2.5rem">Make a Wish, My Love!</h2>
+        <div class="big-cake" id="bigCake">
+          <div class="big-candles" id="bigCandles">
+            <div class="b-candle"><div class="b-flame" id="f1"></div><div class="flame-halo"></div></div>
+            <div class="b-candle"><div class="b-flame" id="f2"></div><div class="flame-halo"></div></div>
+            <div class="b-candle"><div class="b-flame" id="f3"></div><div class="flame-halo"></div></div>
+            <div class="b-candle"><div class="b-flame" id="f4"></div><div class="flame-halo"></div></div>
+            <div class="b-candle"><div class="b-flame" id="f5"></div><div class="flame-halo"></div></div>
+          </div>
+          <div class="bc-top"></div>
+          <div class="bc-mid"></div>
+          <div class="bc-bot"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <button class="pill-btn" id="blowBtn">🎂 Blow the Candles!</button>
+        <p id="wishMsg" class="hidden wish-msg">May all your dreams come true, Krushna! 🎉</p>
+      </div>
+      <div id="confettiWrap"></div>
+    </section>
+
+    <!-- ⑧ FINALE -->
+    <section id="finale">
+      <div class="finale-orb"></div>
+      <div class="finale-inner">
+        <p class="fade-line script-font f-big">To My Forever Person…</p>
+        <p class="fade-line script-font f-bigger">Happy Birthday, Mr.Gelhu❤️</p>
+        <p class="fade-line f-body">You are my today, my tomorrow, and my forever.</p>
+        <p class="fade-line f-body">Thank you for being my husband, my happiness, and my greatest blessing.</p>
+        <p class="fade-line f-body f-italic">Every heartbeat of mine has a little story about you.</p>
+        <p class="fade-line script-font f-big">Forever Yours…</p>
+        <p class="fade-line f-grand">Lots Of Love From Your Mrs. Gelhu ❤️</p>
+        <p class="fade-line f-body">Happy Birthday My Love! 🎂❤️</p>
+        <button class="pill-btn" onclick="sTo('#memories')">Play Our Memories Again</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
