@@ -223,7 +223,7 @@ function buildModal() {
       <div class="pm-body">
         <p class="pm-caption" id="pmCaption"></p>
         <p class="pm-msg"    id="pmMsg"></p>
-        <p class="pm-sign script-font">— Your Sneha ❤️</p>
+        <p class="pm-sign script-font">— Your Mrs. Gelhu ❤️</p>
       </div>
     </div>
   `;
